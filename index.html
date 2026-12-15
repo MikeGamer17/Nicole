@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strawberry Kiss | Fresas con crema</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: #633B49;
+            font-family: Georgia, "Times New Roman", serif;
+            background:
+                linear-gradient(rgba(255, 247, 249, 0.48), rgba(255, 247, 249, 0.48)),
+                url("fondo-fresas.png") center / cover fixed no-repeat;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px 15px 18px;
+            background: rgba(255, 232, 238, 0.9);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #B83F65;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+            color: #805866;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            padding: 14px;
+            background: #B94E70;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover { text-decoration: underline; }
+
+        .hero {
+            min-height: 410px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 55px 20px;
+            background: linear-gradient(rgba(255, 239, 243, 0.65), rgba(255, 239, 243, 0.78));
+        }
+
+        .hero-contenido { max-width: 760px; }
+
+        .etiqueta {
+            color: #A83D60;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.82rem;
+            font-weight: bold;
+        }
+
+        .hero h2 {
+            color: #A8325B;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            margin: 12px 0;
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            line-height: 1.7;
+        }
+
+        .seccion {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 24px;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .titulo-seccion h2 {
+            color: #A83D60;
+            font-size: 2rem;
+            margin: 8px 0;
+        }
+
+        .titulo-seccion p {
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .video-seccion {
+            text-align: center;
+            background: rgba(255, 229, 236, 0.58);
+        }
+
+        video {
+            width: 560px;
+            max-width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(120, 55, 76, 0.16);
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 45px;
+            flex-wrap: wrap;
+            text-align: left;
+        }
+
+        .marca img {
+            width: 250px;
+            max-width: 80%;
+            height: auto;
+        }
+
+        .marca-texto { max-width: 430px; }
+
+        .marca-texto h2 {
+            color: #A83D60;
+            font-size: 2rem;
+        }
+
+        .marca-texto p { line-height: 1.8; }
+
+        .menu {
+            background: rgba(255, 250, 251, 0.58);
+        }
+
+        .menu-lista {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            display: grid;
+            grid-template-columns: 150px 1fr auto;
+            align-items: center;
+            gap: 22px;
+            padding: 20px 0;
+            border-bottom: 1px solid #E8B1C0;
+        }
+
+        .menu-item img {
+            width: 150px;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 16px rgba(120, 55, 76, 0.18);
+        }
+
+        .menu-item h3 {
+            color: #A83D60;
+            margin: 0 0 8px;
+        }
+
+        .menu-item p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .precio {
+            color: #A83D60;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .historia {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .historia h2 {
+            color: #A83D60;
+            font-size: 2rem;
+        }
+
+        .historia p { line-height: 1.85; }
+
+        .historia img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 45% 45% 14px 14px;
+        }
+
+        .contacto {
+            text-align: center;
+            background: rgba(248, 220, 229, 0.72);
+            padding: 55px 20px;
+        }
+
+        .contacto h2 {
+            color: #A8325B;
+            font-size: 2rem;
+        }
+
+        .contacto p { line-height: 1.7; }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: white;
+            background: #A94366;
+        }
+
+        @media (max-width: 650px) {
+            .menu-item {
+                grid-template-columns: 105px 1fr;
+                gap: 14px;
+            }
+
+            .menu-item img {
+                width: 105px;
+                height: 100px;
+            }
+
+            .precio {
+                grid-column: 2;
+            }
+
+            .historia {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .historia img {
+                max-height: 300px;
+                border-radius: 14px;
+            }
+
+            .seccion { padding: 45px 18px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Strawberry Kiss</h1>
+        <p>Un dulce momento en cada cucharada</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#bienvenida">Conócenos</a>
+        <a href="#menu">Menú dulce</a>
+        <a href="#historia">Nuestro comienzo</a>
+        <a href="#pedidos">Pedidos</a>
+    </nav>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-contenido">
+                <span class="etiqueta">Frescura · Dulzura · Antojo</span>
+                <h2>Un capricho hecho con fresas</h2>
+                <p>HOLA, este es nuestro emprendimiento y esta conformado por maite yuquilema y nicole mera. En Strawberry Kiss convertimos las fresas con crema en un momento delicioso. Elige tu combinación favorita y disfruta cada cucharada.</p>
+            </div>
+        </section>
+
+        <section class="seccion video-seccion" id="bienvenida">
+            <div class="titulo-seccion">
+                <span class="etiqueta">Un poquito de nosotros</span>
+                <h2>Así comienza la experiencia</h2>
+                <p>Te invito a conocer Strawberry Kiss y la idea dulce que hay detrás de este emprendimiento.</p>
+            </div>
+            <video src="bienvenida.mp4" controls>
+                Tu navegador no puede reproducir este video.
+            </video>
+        </section>
+
+        <section class="seccion marca">
+            <img src="logo.png" alt="Logo de Strawberry Kiss">
+            <div class="marca-texto">
+                <span class="etiqueta">Nuestra identidad</span>
+                <h2>Pequeños detalles, mucho sabor</h2>
+                <p>Strawberry Kiss representa una forma divertida y especial de disfrutar un postre. Queremos que cada presentación se vea bonita y que cada combinación tenga ese toque que provoca volver por más.</p>
+            </div>
+        </section>
+
+        <section class="menu" id="menu">
+            <div class="seccion">
+                <div class="titulo-seccion">
+                    <span class="etiqueta">Directo a tu antojo</span>
+                    <h2>El menú más dulce</h2>
+                    <p>Conoce algunas de las opciones que puedes encontrar en Strawberry Kiss.</p>
+                </div>
+
+                <div class="menu-lista">
+                    <article class="menu-item">
+                        <img src="fresas-clasicas.png" alt="Fresas con crema clásicas">
+                        <div>
+                            <h3>Clásicas de la casa</h3>
+                            <p>Fresas frescas acompañadas de una suave y deliciosa crema.</p>
+                        </div>
+                        <span class="precio">Precio 1,00
+					</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="fresas-chocolate.png" alt="Fresas con crema y chocolate">
+                        <div>
+                            <h3>Besito de chocolate</h3>
+                            <p>La mezcla de fresas, crema y un toque de chocolate.</p>
+                        </div>
+                        <span class="precio">Precio 1,50</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="fresas-oreo.png" alt="Fresas con crema y trozos de galleta Oreo">
+                        <div>
+                            <h3>Fresas con Oreo</h3>
+                            <p>Fresas frescas, crema suave y trocitos de galleta para un toque crujiente.</p>
+                        </div>
+                        <span class="precio">Precio 2,25</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="fresas-especiales.png" alt="Fresas con crema y toppings de colores">
+                        <div>
+                            <h3>Fresas especiales</h3>
+                            <p>Una combinación de fresas, crema y toppings dulces de colores.</p>
+                        </div>
+                        <span class="precio">Precio 2,50</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion historia" id="historia">
+            <div>
+                <span class="etiqueta">De una idea a un proyecto</span>
+                <h2>Todo comenzó con un antojo</h2>
+                <p>Hola, soy Maite Yuquilema junto a nicole mera. Strawberry Kiss nació de nuestras ganas de tener algo propio y de compartir un postre que nos encanta: las fresas con crema.</p>
+                <p>Quisimos convertir esta idea en un pequeño emprendimiento donde pudiera poner en práctica nuestra creatividad, aprender cosas nuevas y ofrecer algo preparado con dedicación. Este es el comienzo de un proyecto que espero hacer crecer poco a poco.</p>
+            </div>
+            <img src="emprendimiento.png" alt="Imagen del comienzo de Strawberry Kiss">
+        </section>
+
+        <section class="contacto" id="pedidos">
+            <span class="etiqueta">¿Se te antojó?</span>
+            <h2>Haz tu pedido</h2>
+            <p>Para consultar disponibilidad o realizar un pedido, puedes contactarme:</p>
+            <p><strong>Maite Yuquilema-Nicole mera</strong></p>
+            <p>WhatsApp 0000000000.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Strawberry Kiss · Un dulce momento en cada cucharada</p>
+    </footer>
+</body>
+</html>
